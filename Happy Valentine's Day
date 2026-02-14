@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine 💖</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial, sans-serif;
+text-align:center;
+background:radial-gradient(circle at center,#ff9a9e,#ff4d6d);
+color:white;
+}
+
+
+/* QUESTION */
+.container{
+margin-top:150px;
+position:relative;
+z-index:2;
+}
+
+h1{
+font-size:40px;
+text-shadow:0 0 20px white;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+.yes{
+background:white;
+color:#ff4d6d;
+}
+
+.yes:hover{
+transform:scale(1.1);
+}
+
+.no{
+background:#ff4d6d;
+color:white;
+position:absolute;
+}
+
+/* SURPRISE */
+.hidden{
+display:none;
+}
+
+#surprise{
+margin-top:40px;
+position:relative;
+z-index:2;
+}
+
+img{
+width:260px;
+border-radius:20px;
+box-shadow:0 0 40px white;
+}
+
+/* GLOW FLOWERS */
+.glow-flower{
+position:absolute;
+font-size:45px;
+animation:float 4s ease-in-out infinite alternate,
+glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px #fff,0 0 20px #ffb6c1;}
+to{ text-shadow:0 0 30px #fff,0 0 60px #ff69b4;}
+}
+
+@keyframes float{
+from{ transform:translateY(-10px);}
+to{ transform:translateY(10px);}
+}
+
+/* TYPING TEXT */
+#typing{
+margin-top:20px;
+font-size:22px;
+min-height:30px;
+text-shadow:0 0 10px white;
+}
+
+/* HEART POP */
+.heart-pop{
+position:absolute;
+font-size:25px;
+animation:pop 1s ease-out forwards;
+}
+
+@keyframes pop{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(3);opacity:0;}
+}
+
+/* FIREWORK */
+.firework{
+position:absolute;
+font-size:30px;
+animation:explode 2s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(4);opacity:0;}
+}
+.side-flower{
+position:absolute;
+width:120px;
+opacity:0;
+animation:sidePop 1s ease-out forwards;
+}
+
+@keyframes sidePop{
+0%{
+transform:scale(0);
+opacity:0;
+}
+100%{
+transform:scale(1);
+opacity:1;
+}
+}
+
+</style>
+
+</head>
+<body>
+
+<audio id="music" src="Lover.mp3"></audio>
+
+<div class="container" id="question">
+<h1>Will you be my Valentine? 💖</h1>
+<button class="yes" onclick="yesClicked()">YES 💕</button>
+<button class="no" id="noBtn">NO 😜</button>
+</div>
+
+<div id="surprise" class="hidden">
+<h1>You Said YES!! 🌸💖</h1>
+<img src="Crush.jpg">
+<div id="typing"></div>
+</div>
+
+<script>
+
+/* NO RUN */
+let noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",function(){
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+});
+
+/* YES CLICK */
+function yesClicked(){
+document.getElementById("question").style.display="none";
+document.getElementById("surprise").style.display="block";
+document.getElementById("music").play();
+
+/* FLOWER BOUQUET AROUND IMAGE */
+let positions=[
+{top:"20%",left:"30%"},
+{top:"20%",left:"60%"},
+{top:"40%",left:"20%"},
+{top:"40%",left:"75%"},
+{top:"65%",left:"30%"},
+{top:"65%",left:"60%"}
+];
+
+for(let i=0;i<positions.length;i++){
+let flower=document.createElement("div");
+flower.className="glow-flower";
+flower.innerHTML="🌸";
+flower.style.top=positions[i].top;
+flower.style.left=positions[i].left;
+document.body.appendChild(flower);
+
+/* SIDE FLOWER POP IMAGES */
+
+let leftFlower = document.createElement("img");
+leftFlower.src = "flower.jpg";
+leftFlower.className = "side-flower";
+leftFlower.style.left = "5%";
+leftFlower.style.top = "40%";
+document.body.appendChild(leftFlower);
+
+let rightFlower = document.createElement("img");
+rightFlower.src = "flower.jpg";
+rightFlower.className = "side-flower";
+rightFlower.style.right = "5%";
+rightFlower.style.top = "40%";
+document.body.appendChild(rightFlower);	
+}
+
+
+/* BIG CENTER FIREWORK */
+let centerX = window.innerWidth / 2;
+let centerY = window.innerHeight / 2;
+
+for(let i=0;i<40;i++){
+let fire=document.createElement("div");
+fire.className="firework";
+fire.innerHTML="🤭";
+
+let angle = Math.random() * 2 * Math.PI;
+let distance = Math.random() * 200;
+
+fire.style.left = centerX + Math.cos(angle) * distance + "px";
+fire.style.top = centerY + Math.sin(angle) * distance + "px";
+
+document.body.appendChild(fire);
+}
+
+
+
+
+/* TYPING EFFECT */
+let text="Happy Valentine's Day gabirut. You are the most beautiful person in my life. I am so lucky to have you. 💖";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,50);
+}
+}
+type();
+
+/* HEART POP */
+document.body.addEventListener("click",function(e){
+let pop=document.createElement("div");
+pop.className="heart-pop";
+pop.innerHTML="💗";
+pop.style.left=e.pageX+"px";
+pop.style.top=e.pageY+"px";
+document.body.appendChild(pop);
+});
+}
+
+</script>
+
+</body>
+</html>
